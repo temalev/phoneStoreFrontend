@@ -5,7 +5,10 @@
   <div class="main-admin">
     <div class="main" style="overflow-x: scroll">
       <TheHeader/>
-      <slot />
+      <div class="page-content">
+        <HolidayBanner />
+        <slot />
+      </div>
       <Transition name="slide-fade">
         <TheCookie v-if="!api.isCookie" />
       </Transition>
@@ -115,6 +118,13 @@ useHead({
   display: flex;
   flex-direction: column;
   height: 100%;
+}
+
+.page-content {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  flex: 1 0 auto;
 }
 
 .slide-fade-enter-active {
